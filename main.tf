@@ -115,7 +115,7 @@ data "aws_ami" "ubuntu" {
 
 resource "aws_instance" "builder" {
   ami                    = data.aws_ami.ubuntu.id
-  instance_type          = "m7i-flex.large"
+  instance_type          = var.instance_type
   subnet_id              = aws_subnet.federation_public.id
   vpc_security_group_ids = [aws_security_group.builder.id]
   key_name               = aws_key_pair.builder.key_name
