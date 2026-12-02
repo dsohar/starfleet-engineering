@@ -15,4 +15,14 @@ curl -fsSL \
 chmod 700 /tmp/install-helm.sh
 /tmp/install-helm.sh
 
-echo "K3s and Helm installation complete."
+echo "Installing Argo CD..."
+export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+helm repo add argo https://argoproj.github.io/argo-helm
+helm repo update argo
+helm upgrade --install argocd argo/argo-cd \
+    --namespace argocd \
+    --create-namespace \
+    --wait \
+    --timeout 10m
+
+echo "K3s, Helm, and Argo CD installation complete."
