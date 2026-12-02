@@ -1,6 +1,11 @@
 variable "allowed_ip" {
-  description = "Public IPv4 address"
+  description = "Allowed public IPv4 range in CIDR notation, for example 203.0.113.42/32"
   type        = string
+
+  validation {
+    condition     = can(cidrnetmask(var.allowed_ip))
+    error_message = "allowed_ip must be a valid IPv4 CIDR block, for example 203.0.113.42/32."
+  }
 }
 
 variable "instance_type" {
