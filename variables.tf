@@ -11,11 +11,17 @@ variable "allowed_ip" {
 variable "instance_type" {
   description = "EC2 instance type"
   type        = string
-  default     = "m7i-flex.large"
+  default     = "m7i-flex.xlarge"
 }
 
 variable "ubuntu_ami_name_pattern" {
   description = "Name pattern used to find the Ubuntu AMI"
   type        = string
   default     = "ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"
+}
+
+variable "availability_zone" {
+  description = "Availability Zone for the public subnet"
+  type        = string
+  default     = "us-east-1a"
 }

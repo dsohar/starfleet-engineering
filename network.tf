@@ -9,8 +9,9 @@ resource "aws_vpc" "federation" {
 }
 
 resource "aws_subnet" "federation_public" {
-  vpc_id     = aws_vpc.federation.id
-  cidr_block = "10.0.1.0/24"
+  vpc_id            = aws_vpc.federation.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = var.availability_zone
 
   tags = {
     Name = "federation-public"
