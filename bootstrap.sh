@@ -31,7 +31,7 @@ k3s kubectl apply -f \
   https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/project.yaml
 
 k3s kubectl apply -f \
-  https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/aws-systems-applicationset.yaml
+  https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/systems-applicationset.yaml
 
 echo "Argo CD project and ApplicationSet created."
 
