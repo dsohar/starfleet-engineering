@@ -25,4 +25,14 @@ helm upgrade --install argocd argo/argo-cd \
     --wait \
     --timeout 10m
 
+echo "Configuring Argo CD from the GitOps repository..."
+
+k3s kubectl apply -f \
+  https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/project.yaml
+
+k3s kubectl apply -f \
+  https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/aws-systems-applicationset.yaml
+
+echo "Argo CD project and ApplicationSet created."
+
 echo "K3s, Helm, and Argo CD installation complete."
