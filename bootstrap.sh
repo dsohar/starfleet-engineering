@@ -35,4 +35,28 @@ k3s kubectl apply -f \
 
 echo "Argo CD project and ApplicationSet created."
 
+echo "Creating Grafana admin credentials..."
+
+k3s kubectl create namespace monitoring \
+    --dry-run=client -o yaml | k3s kubectl apply -f -
+
+if ! k3s kubectl -n monitoring get secret grafana-admin >/dev/null 2>&1; then
+    password_file=$(mktemp)
+    trap 'rm -f "$password_file"' EXIT
+
+    openssl rand -hex 24 | tr -d '\n' > "$password_file"
+
+    k3s kubectl -n monitoring create secret generic grafana-admin \
+        --from-literal=admin-user=admin \
+        --from-file=admin-password="$password_file"
+
+    rm -f "$password_file"
+    trap - EXIT
+fi
+
+echo "Applying the monitoring ApplicationSet..."
+
+k3s kubectl apply -f \
+    https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/monitoring-applicationset.yaml
+
 echo "K3s, Helm, and Argo CD installation complete."
