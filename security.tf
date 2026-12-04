@@ -28,6 +28,14 @@ resource "aws_security_group" "builder" {
     cidr_blocks = [var.allowed_ip]
   }
 
+  ingress {
+    description = "HTTPS"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = [var.allowed_ip]
+  }
+
   egress {
     from_port   = 0
     to_port     = 0

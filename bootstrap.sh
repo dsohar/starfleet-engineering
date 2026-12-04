@@ -26,7 +26,6 @@ helm upgrade --install argocd argo/argo-cd \
     --timeout 10m
 
 echo "Configuring Argo CD from the GitOps repository..."
-
 k3s kubectl apply -f \
   https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/project.yaml
 
@@ -36,7 +35,6 @@ k3s kubectl apply -f \
 echo "Argo CD project and ApplicationSet created."
 
 echo "Creating Grafana admin credentials..."
-
 k3s kubectl create namespace monitoring \
     --dry-run=client -o yaml | k3s kubectl apply -f -
 
@@ -55,8 +53,38 @@ if ! k3s kubectl -n monitoring get secret grafana-admin >/dev/null 2>&1; then
 fi
 
 echo "Applying the monitoring ApplicationSet..."
-
 k3s kubectl apply -f \
     https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/monitoring-applicationset.yaml
 
-echo "K3s, Helm, and Argo CD installation complete."
+echo "Applying the cert-manager ApplicationSet..."
+k3s kubectl apply -f \
+    https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/cert-manager-applicationset.yaml
+
+echo "Waiting for cert-manager to install..."
+timeout 600 bash -c '
+    until k3s kubectl get crd clusterissuers.cert-manager.io >/dev/null 2>&1; do
+        sleep 5
+    done
+'
+
+k3s kubectl wait \
+    --for=condition=Established \
+    crd/clusterissuers.cert-manager.io \
+    --timeout=120s
+
+timeout 600 bash -c '
+    until k3s kubectl -n cert-manager get deployment cert-manager-webhook >/dev/null 2>&1; do
+        sleep 5
+    done
+'
+
+k3s kubectl -n cert-manager rollout status \
+    deployment/cert-manager-webhook \
+    --timeout=300s
+
+echo "Applying the staging certificate issuer..."
+
+k3s kubectl apply -f \
+    https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/letsencrypt-issuer.yaml
+
+echo "***** All installations completed *****"
