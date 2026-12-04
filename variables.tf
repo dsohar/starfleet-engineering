@@ -25,3 +25,8 @@ variable "availability_zone" {
   type        = string
   default     = "us-east-1a"
 }
+
+variable "cloudflare_zone_id" {
+  description = "Cloudflare zone ID for danielsohar.com"
+  type        = string
+}
