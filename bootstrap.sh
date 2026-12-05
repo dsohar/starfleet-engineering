@@ -82,7 +82,7 @@ k3s kubectl -n cert-manager rollout status \
     deployment/cert-manager-webhook \
     --timeout=300s
 
-echo "Applying the staging certificate issuer..."
+echo "Applying the certificate issuer..."
 
 k3s kubectl apply -f \
     https://raw.githubusercontent.com/dsohar/GitOps/main/configuration/letsencrypt-issuer.yaml
