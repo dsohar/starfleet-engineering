@@ -21,6 +21,7 @@ resource "aws_instance" "builder" {
   key_name                    = aws_key_pair.builder.key_name
   user_data                   = file("${path.module}/bootstrap.sh")
   associate_public_ip_address = true
+  user_data_replace_on_change = true
 
   root_block_device {
     volume_type = "gp3"
