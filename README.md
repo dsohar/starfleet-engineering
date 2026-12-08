@@ -2,7 +2,7 @@
 
 Terraform infrastructure for the [Star Trek Quiz](https://github.com/dsohar/star-trek-quiz) course project.
 
-This project creates an AWS EC2 instance running K3s and bootstraps Argo CD. Argo CD deploys the quiz, Prometheus, Grafana and cert-manager using the [GitOps repository](https://github.com/dsohar/GitOps).
+This project creates an AWS EC2 instance running K3s and bootstraps Argo CD. Argo CD deploys the quiz, Podinfo, Prometheus, Grafana and cert-manager using the [GitOps repository](https://github.com/dsohar/GitOps).
 
 ## Architecture
 
@@ -11,6 +11,7 @@ This project creates an AWS EC2 instance running K3s and bootstraps Argo CD. Arg
 - An Elastic IP and a security group restricting SSH, HTTP and HTTPS to the configured IP range
 - Cloudflare DNS records for the quiz and Grafana
 - K3s, Helm and Argo CD installed automatically at instance startup
+- The quiz and Podinfo deployed through the same Argo CD ApplicationSet
 - Prometheus and Grafana deployed through Argo CD
 - cert-manager and Let's Encrypt for Grafana HTTPS
 
