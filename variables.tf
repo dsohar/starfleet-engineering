@@ -4,7 +4,7 @@ variable "allowed_ip" {
 
   validation {
     condition     = can(cidrnetmask(var.allowed_ip))
-    error_message = "allowed_ip must be a valid IPv4 CIDR block, for example 203.0.113.42/32."
+    error_message = "allowed_ip must be a valid IPv4 CIDR block."
   }
 }
 
